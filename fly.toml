@@ -1,43 +1,48 @@
-app = "transit-tracker-api"
-primary_region = "sjc"
+# fly.toml app configuration file generated for transit-tracker-api-rough-water-9637 on 2026-01-01T12:46:49-08:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'transit-tracker-api-rough-water-9637'
+primary_region = 'sjc'
 swap_size_mb = 512
 
-[build.args]
-  BUILD_FOR_FLY = "true"
+[build]
 
 [deploy]
-  strategy = "bluegreen"
-  release_command = '"pnpm sentry:sourcemaps ; pnpm gtfs:db:migrate"'
+  strategy = 'bluegreen'
+  release_command = '"pnpm sentry:sourcemaps ; pnpm gtfs:db:migrate ; node ./dist/cli sync "'
 
 [env]
-  GTFS_RT_MIN_CACHE_AGE = "15s"
-  NODE_OPTIONS = "--max-old-space-size=512"
-  LOG_COMPACT = "true"
+  GTFS_RT_MIN_CACHE_AGE = '15s'
+  LOG_COMPACT = 'true'
+  NODE_OPTIONS = '--max-old-space-size=512'
 
 [http_service]
   internal_port = 3000
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 1
-  processes = ["app"]
+  processes = ['app']
 
   [http_service.concurrency]
-    type = "connections"
+    type = 'connections'
     soft_limit = 35
 
   [[http_service.checks]]
-    grace_period = "5s"
-    interval = "1m"
-    method = "GET"
-    timeout = "10s"
-    path = "/healthz"
-
-[metrics]
-  port = 9090
-  path = "/metrics"
+    interval = '1m0s'
+    timeout = '10s'
+    grace_period = '5s'
+    method = 'GET'
+    path = '/healthz'
 
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '512mb'
+  cpu_kind = 'shared'
   cpus = 2
+  memory_mb = 512
+
+[[metrics]]
+  port = 9090
+  path = '/metrics'

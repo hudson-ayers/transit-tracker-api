@@ -1,0 +1,10 @@
+feeds:
+  bay:
+    name: SFMTA + BART
+    description: Bay Area Light Rail + Buses
+    gtfs:
+      static:
+        url: "https://api.511.org/transit/datafeeds?api_key=<your-api-key-here>&operator_id=RG"
+      rtTripUpdates:
+        url: "https://api.511.org/Transit/TripUpdates?api_key=<your-api-key-here>&agency=RG"
+
